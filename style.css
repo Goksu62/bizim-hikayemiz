@@ -1,0 +1,192 @@
+/* Genel Sıfırlama */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #444;
+    background-color: #fcf8f8;
+}
+
+h1, h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #d63384;
+}
+
+/* Kapsayıcı Alanlar */
+.container {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+}
+
+/* Navigasyon Barı */
+nav {
+    background: #fff;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #d63384;
+}
+
+/* Giriş Karşılama Alanı (Giriş yaptıktan sonraki arka plan resmi) */
+header {
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=1470&ixlib=rb-4.0.3');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+.hero-content h1 {
+    font-size: 5rem;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+/* Fotoğraf Galerisi Izgarası */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+/* Çerçeve boyutlarını sabitlemek ve resimleri sığdırmak için */
+.photo-placeholder {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+}
+
+.photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* Geri Sayım Bölümü Tasarımı */
+.dark-section {
+    background-color: #d63384;
+    color: #fff;
+}
+
+.dark-section h2 {
+    color: #fff;
+}
+
+#countdown {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.time-block {
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 100px;
+}
+
+.time-block span {
+    font-size: 2.5rem;
+    font-weight: bold;
+    display: block;
+}
+
+/* Müzik ve Harita Yan Yana Düzeni */
+.split-view {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    text-align: left;
+}
+
+footer {
+    padding: 40px;
+    background: #333;
+    color: #fff;
+    text-align: center;
+}
+
+/* İlk Giriş Ekranı Perdesi (Welcome Overlay) */
+#welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    transition: opacity 1s ease, visibility 1s;
+}
+
+.welcome-box {
+    text-align: center;
+    color: white;
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.welcome-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+#start-button {
+    padding: 15px 40px;
+    font-size: 1.3rem;
+    background-color: white;
+    color: #ff758c;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#start-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+}
+
+/* Butona basıldığında perdenin yumuşakça kaybolması için */
+.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Mobil Cihazlar İçin Uyumluluk (Responsive) */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 3rem; }
+    .split-view { grid-template-columns: 1fr; }
+}
